@@ -1,0 +1,11 @@
+.blog-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.blog-wrapper li {
+    width: 200px;
+    list-style: none;
+}

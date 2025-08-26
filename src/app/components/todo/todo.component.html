@@ -1,0 +1,36 @@
+<div class="todo-container">
+    <h1>Angular 19 - To-Do App</h1>
+  
+    <div class="todo-input">
+      <input
+        type="text"
+        [(ngModel)]="newTodo"
+        placeholder="Add a new task..."
+        (keyup.enter)="addTodo()"
+      />
+      <button (click)="addTodo()">Add</button>
+    </div>
+  
+    <ul class="todo-list" *ngIf="(todos$ | async)?.length as todos ; else noTodos">
+      <li *ngFor="let todo of todos$ | async; trackBy: trackById" [class.completed]="todo.completed">
+        <input
+          type="checkbox"
+          [checked]="todo.completed"
+          (change)="toggleTodo(todo.id)"
+        />
+        <span>{{ todo.title }}</span>
+        <button class="delete-btn" (click)="deleteTodo(todo.id)">X</button>
+      </li>
+    </ul>
+  
+    <button *ngIf="(todos$ | async)?.length as todos" class="clear-btn" (click)="clearCompleted()">
+      Clear Completed
+    </button>
+
+    <ng-template #noTodos>
+      <p class="no-todos">No tasks available. Add some!</p>
+    </ng-template>
+
+    <button (click)="goToBlogPage()">Go to blog page</button>
+  </div>
+  

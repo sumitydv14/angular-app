@@ -1,0 +1,10 @@
+<h1>Latest Blogs</h1>
+
+<div *ngIf="isLoading">Loading blogs...</div>
+
+<ul *ngIf="!isLoading" class="blog-wrapper">
+  <li *ngFor="let blog of blogs">
+    <h2>{{ blog.title }}</h2>
+    <p>{{ blog.body }}</p>
+  </li>
+</ul>

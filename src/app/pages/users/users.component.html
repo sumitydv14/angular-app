@@ -1,0 +1,8 @@
+<h1>Users page</h1>
+
+<div *ngIf="loading$ | async">Loading...</div>
+<div *ngIf="error$ | async as error">Error: {{ error }}</div>
+<ul>
+  <li *ngFor="let user of users$ | async">{{ user.name }}</li>
+</ul>
+<button (click)="loadUsers()">Load Users</button>
